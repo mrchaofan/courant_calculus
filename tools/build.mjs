@@ -4,13 +4,24 @@ import { fileURLToPath } from 'node:url';
 import MarkdownIt from 'markdown-it';
 import texmath from 'markdown-it-texmath';
 import katex from 'katex';
+import { readingText } from './reading-edition.mjs';
 
 const project = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const source = path.join(project, 'markdown');
-const output = path.join(project, 'html');
+const publish = process.argv.includes('--pages');
+const destination = publish ? path.join(project, 'dist') : project;
+if (publish) fs.rmSync(destination, { recursive: true, force: true });
+const output = path.join(destination, 'html');
 fs.mkdirSync(output, { recursive: true });
-const fonts = path.join(project, 'assets/katex');
+const fonts = path.join(destination, 'assets/katex');
 fs.mkdirSync(fonts, { recursive: true });
+if (publish) {
+  fs.copyFileSync(path.join(project, 'assets/book.css'), path.join(destination, 'assets/book.css'));
+  fs.cpSync(path.join(project, 'assets/figures'), path.join(destination, 'assets/figures'), {
+    recursive: true, filter: entry => fs.statSync(entry).isDirectory() || entry.endsWith('.png')
+  });
+  fs.writeFileSync(path.join(destination, '.nojekyll'), '');
+}
 const katexDist = path.join(project, 'node_modules/katex/dist');
 fs.copyFileSync(path.join(katexDist, 'katex.min.css'), path.join(fonts, 'katex.min.css'));
 fs.cpSync(path.join(katexDist, 'fonts'), path.join(fonts, 'fonts'), { recursive: true, force: false });
@@ -29,7 +40,7 @@ const book = '微积分与数学分析引论';
 const pdf = encodeURIComponent('Introduction to Calculus and Analysis I.pdf');
 const chapters = documents.filter(d => d.kind === 'chapter');
 const chapterDir = path.join(project, 'chapters');
-fs.mkdirSync(chapterDir, { recursive: true });
+if (!publish) fs.mkdirSync(chapterDir, { recursive: true });
 function headingLevel(doc) {
   if (doc.kind === 'chapter') return 1;
   if (doc.chapter === 3 && doc.file.startsWith('03-A08-')) {
@@ -39,7 +50,7 @@ function headingLevel(doc) {
   if (/^01-S(?!00)|^05-AI{1,2}(?!00)\d/.test(doc.file)) return 3;
   return 2;
 }
-for (const chapter of chapters) {
+for (const chapter of publish ? [] : chapters) {
   chapter.collection = chapter.file.replace('-00-', '-');
   let previousAppendix;
   const pieces = documents.filter(d => d.chapter === chapter.chapter).map(doc => {
@@ -55,16 +66,22 @@ for (const chapter of chapters) {
   });
   fs.writeFileSync(path.join(chapterDir, chapter.collection), pieces.join('\n\n').trimEnd() + '\n');
 }
-const header = (depth, home) => '<header class="mast"><a class="brand" href="' + depth + 'index.html">' + book + '</a><span class="volume">第一卷</span><div class="mastnav"><a href="' + depth + 'index.html#contents">阅读目录</a><a href="' + depth + pdf + '">英文原书 ↗</a></div></header>';
+const header = depth => '<header class="mast"><a class="brand" href="' + depth + 'index.html">' + book + '</a><span class="volume">第一卷</span><div class="mastnav"><a href="' + depth + 'index.html#contents">阅读目录</a>' + (publish ? '' : '<a href="' + depth + pdf + '">英文原书 ↗</a>') + '</div></header>';
 function frame(title, body, depth = '') {
   return '<!doctype html>\n<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>' + esc(title) + ' · 柯朗与约翰</title><link rel="stylesheet" href="' + depth + 'assets/katex/katex.min.css"><link rel="stylesheet" href="' + depth + 'assets/book.css"></head><body><a class="skip" href="#main">跳至正文</a>' + header(depth) + body + '<footer>理查德·柯朗　弗里茨·约翰 <span>Introduction to Calculus and Analysis I</span></footer></body></html>';
 }
 function docLink(d, depth = '', text = d.title) {
   return '<a href="' + depth + encodeURIComponent(d.html) + '">' + md.renderInline(text) + '</a>';
 }
+function writePage(file, html) {
+  if (publish && /(?:href|src)="[^"]*(?:\.(?:pdf|md)(?:[?#"]|$)|#page=)/i.test(html)) {
+    throw Error('公开页面含有扫描件或源稿链接：' + file);
+  }
+  fs.writeFileSync(file, html);
+}
 for (const [i, doc] of documents.entries()) {
   const h = [];
-  const tokens = md.parse(doc.text, {});
+  const tokens = md.parse(publish ? readingText(doc, documents, md) : doc.text, {});
   for (let j = 0; j < tokens.length; j++) {
     const t = tokens[j];
     if (t.type === 'heading_open') {
@@ -81,26 +98,26 @@ for (const [i, doc] of documents.entries()) {
   }
   let body = md.renderer.render(tokens, md.options, {});
   body = body.replace(/<p><img src="([^"]+)" alt="([^"]*)"\s*\/?><\/p>/g, (_, src, alt) => '<figure><img loading="lazy" src="' + src + '" alt="' + alt + '"/>' + (alt ? '<figcaption>' + alt + '</figcaption>' : '') + '</figure>');
-  const jump = h.length > 1 ? '<details class="jump"><summary>本页目录</summary><ul>' + h.map(q => '<li class="l' + q.level + '"><a href="#' + q.id + '">' + md.renderInline(q.text) + '</a></li>').join('') + '</ul></details>' : '';
+  const jump = h.length > 1 && !(publish && doc.kind === 'contents') ? '<details class="jump"><summary>本页目录</summary><ul>' + h.map(q => '<li class="l' + q.level + '"><a href="#' + q.id + '">' + md.renderInline(q.text) + '</a></li>').join('') + '</ul></details>' : '';
   const ch = chapters.find(c => c.chapter === doc.chapter);
   const where = doc.chapter && ch ? docLink(ch, '', '第' + numbers[doc.chapter] + '章') : '第一卷';
   const siblings = doc.kind === 'chapter' ? documents.filter(q => q.chapter === doc.chapter && q !== doc) : [];
   const sectionLinks = siblings.length ? '<nav class="chapter-list"><h2>本章目录</h2>' + siblings.map(q => docLink(q)).join('') + '</nav>' : '';
   const links = '<nav class="turn"><span>' + (i ? '上一篇<br>' + docLink(documents[i - 1]) : '') + '</span><span>' + (i < documents.length - 1 ? '下一篇<br>' + docLink(documents[i + 1]) : '<a href="../index.html">返回目录</a>') + '</span></nav>';
   const collection = doc.collection ? '<a href="../chapters/' + encodeURIComponent(doc.collection) + '">整章 Markdown</a>' : '';
-  const meta = '<div class="source"><a href="../' + pdf + '#page=' + doc.pdf[0] + '">原书 ' + esc(doc.pages) + ' ↗</a><a href="../markdown/' + encodeURIComponent(doc.file) + '">本页 Markdown</a>' + collection + '</div>';
+  const meta = publish ? '' : '<div class="source"><a href="../' + pdf + '#page=' + doc.pdf[0] + '">原书 ' + esc(doc.pages) + ' ↗</a><a href="../markdown/' + encodeURIComponent(doc.file) + '">本页 Markdown</a>' + collection + '</div>';
   const article = '<main id="main" class="reader"><div class="crumb"><a href="../index.html">全卷</a><span>／</span>' + where + '</div><h1>' + md.renderInline(doc.title) + '</h1>' + meta + jump + '<article>' + body + '</article>' + sectionLinks + links + '</main>';
-  fs.writeFileSync(path.join(output, doc.html), frame(doc.title, article, '../'));
+  writePage(path.join(output, doc.html), frame(doc.title, article, '../'));
 }
 const lead = chapters[0] ?? documents[0];
 function group(label, docs, chapter) {
   if (!docs.length) return '';
   const title = chapter ? docLink(chapter, 'html/') : esc(label);
-  const download = chapter ? '<a class="chapter-source" href="chapters/' + encodeURIComponent(chapter.collection) + '">整章 Markdown</a>' : '';
-  const rows = docs.map(d => '<li>' + docLink(d, 'html/') + '<span>' + esc(d.pages) + '</span></li>');
+  const download = chapter && !publish ? '<a class="chapter-source" href="chapters/' + encodeURIComponent(chapter.collection) + '">整章 Markdown</a>' : '';
+  const rows = docs.map(d => '<li>' + docLink(d, 'html/') + (publish ? '' : '<span>' + esc(d.pages) + '</span>') + '</li>');
   return '<section class="group"><div><h2>' + title + '</h2>' + download + '</div><ul>' + rows.join('') + '</ul></section>';
 }
 const directory = group('卷首', documents.filter(d => ['front', 'preface', 'contents'].includes(d.kind))) + chapters.map(c => group(c.title, documents.filter(d => d.chapter === c.chapter && d !== c), c)).join('') + group('卷末', documents.filter(d => d.kind === 'backmatter'));
 const home = '<main id="main" class="home"><section class="lead"><div class="leadtext"><p class="eng">Introduction to Calculus and Analysis</p><h1>微积分与<br>数学分析引论</h1><p class="by">理查德·柯朗　弗里茨·约翰</p><p class="ed">第一卷　·　单变量微积分</p><a class="read" href="html/' + encodeURIComponent(lead.html) + '">从 ' + esc(lead.title) + ' 读起　→</a></div><figure class="frontfig"><img src="assets/figures/1-06.png" alt="半圆内的直角三角形。斜边上的高给出几何平均数，半径给出算术平均数"><figcaption>图 1.6　几何平均与算术平均</figcaption></figure></section><section id="contents"><div class="rulehead"><h2>阅读目录</h2><span>按原书编次</span></div>' + directory + '</section></main>';
-fs.writeFileSync(path.join(project, 'index.html'), frame(book, home));
+writePage(path.join(destination, 'index.html'), frame(book, home));
 console.log('已生成 ' + documents.length + ' 篇阅读页及首页。');

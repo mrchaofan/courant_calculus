@@ -4,6 +4,8 @@
 
 ## 阅读
 
+[在线阅读全卷](https://mrchaofan.github.io/courant-calculus-pages/)
+
 在 GitHub 上可直接阅读下列整章 Markdown。要使用黑白报刊风格的离线阅读版，下载或克隆整个仓库，用浏览器打开根目录的 `index.html`。页面使用随库附带的字体与公式样式。点击页首的原书页码，可打开英文 PDF 对照阅读。
 
 1. [引论](chapters/01-引论.md)
@@ -30,3 +32,9 @@ npm run build
 ```
 
 构建脚本会重新生成 `chapters/` 中的整章 Markdown、`html/` 中的分节阅读页与根目录的 `index.html`。
+
+## 发布阅读版
+
+运行 `npm run build:pages` 可单独生成 `dist/`。本地打开 `dist/index.html` 即可预览。公开阅读版的目录与索引链接到中文章节，插图和公式字体随页面一起发布。
+
+GitHub Pages 从[发布仓库](https://github.com/mrchaofan/courant-calculus-pages)的 `gh-pages` 分支根目录部署。更新时，将 `dist/` 的内容（包括 `.nojekyll`）同步到该分支，提交并推送。私有对照版仍用 `npm run build` 重建。
