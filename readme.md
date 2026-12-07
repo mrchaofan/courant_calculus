@@ -6,7 +6,9 @@
 
 [在线阅读全卷](https://mrchaofan.github.io/courant_calculus/)
 
-在 GitHub 上可直接阅读下列整章 Markdown。要使用黑白报刊风格的离线阅读版，下载或克隆整个仓库，用浏览器打开根目录的 `index.html`。页面使用随库附带的字体与公式样式。点击页首的原书页码，可打开英文 PDF 对照阅读。
+在线阅读时，点击分节标题下的「原书」页码可打开英文 PDF 的对应页。要从头翻阅原书，点击页眉的「英文原书」。
+
+在 GitHub 上可直接阅读下列整章 Markdown。要使用黑白报刊风格的离线阅读版，下载或克隆整个仓库，用浏览器打开根目录的 `index.html`。页面使用随库附带的字体与公式样式，也可按页对照原书。
 
 1. [引论](chapters/01-引论.md)
 2. [积分学与微分学的基本思想](chapters/02-积分学与微分学的基本思想.md)
@@ -35,6 +37,6 @@ npm run build
 
 ## 发布阅读版
 
-运行 `npm run build:pages` 可单独生成 `dist/`。本地打开 `dist/index.html` 即可预览。公开阅读版的目录与索引链接到中文章节，插图和公式字体随页面一起发布。
+运行 `npm run build:pages` 可单独生成 `dist/`。本地打开 `dist/index.html` 即可预览。在线版的目录和索引均可跳转中文译文或英文原书对应页。英文 PDF、插图和公式字体随页面一起发布。
 
 推送到本仓库的 `main` 分支后，GitHub Actions 会运行 `npm run build:pages`，并将 `dist/` 发布到本仓库的 GitHub Pages。
