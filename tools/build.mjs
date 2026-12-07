@@ -8,6 +8,7 @@ import { readingText } from './reading-edition.mjs';
 
 const project = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const source = path.join(project, 'markdown');
+const pdfFilename = 'Introduction to Calculus and Analysis I.pdf';
 const publish = process.argv.includes('--pages');
 const destination = publish ? path.join(project, 'dist') : project;
 if (publish) fs.rmSync(destination, { recursive: true, force: true });
@@ -16,6 +17,7 @@ fs.mkdirSync(output, { recursive: true });
 const fonts = path.join(destination, 'assets/katex');
 fs.mkdirSync(fonts, { recursive: true });
 if (publish) {
+  fs.copyFileSync(path.join(project, pdfFilename), path.join(destination, pdfFilename));
   fs.copyFileSync(path.join(project, 'assets/book.css'), path.join(destination, 'assets/book.css'));
   fs.cpSync(path.join(project, 'assets/figures'), path.join(destination, 'assets/figures'), {
     recursive: true, filter: entry => fs.statSync(entry).isDirectory() || entry.endsWith('.png')
@@ -37,7 +39,7 @@ const documents = fs.readdirSync(source).filter(n => n.endsWith('.md')).sort().m
 });
 const numbers = '〇一二三四五六七八九';
 const book = '微积分与数学分析引论';
-const pdf = encodeURIComponent('Introduction to Calculus and Analysis I.pdf');
+const pdf = encodeURIComponent(pdfFilename);
 const chapters = documents.filter(d => d.kind === 'chapter');
 const chapterDir = path.join(project, 'chapters');
 if (!publish) fs.mkdirSync(chapterDir, { recursive: true });
@@ -66,7 +68,7 @@ for (const chapter of publish ? [] : chapters) {
   });
   fs.writeFileSync(path.join(chapterDir, chapter.collection), pieces.join('\n\n').trimEnd() + '\n');
 }
-const header = depth => '<header class="mast"><a class="brand" href="' + depth + 'index.html">' + book + '</a><span class="volume">第一卷</span><div class="mastnav"><a href="' + depth + 'index.html#contents">阅读目录</a>' + (publish ? '' : '<a href="' + depth + pdf + '">英文原书 ↗</a>') + '</div></header>';
+const header = depth => '<header class="mast"><a class="brand" href="' + depth + 'index.html">' + book + '</a><span class="volume">第一卷</span><div class="mastnav"><a href="' + depth + 'index.html#contents">阅读目录</a><a href="' + depth + pdf + '">英文原书 ↗</a></div></header>';
 function frame(title, body, depth = '') {
   return '<!doctype html>\n<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>' + esc(title) + ' · 柯朗与约翰</title><link rel="stylesheet" href="' + depth + 'assets/katex/katex.min.css"><link rel="stylesheet" href="' + depth + 'assets/book.css"></head><body><a class="skip" href="#main">跳至正文</a>' + header(depth) + body + '<footer>理查德·柯朗　弗里茨·约翰 <span>Introduction to Calculus and Analysis I</span></footer></body></html>';
 }
@@ -74,8 +76,8 @@ function docLink(d, depth = '', text = d.title) {
   return '<a href="' + depth + encodeURIComponent(d.html) + '">' + md.renderInline(text) + '</a>';
 }
 function writePage(file, html) {
-  if (publish && /(?:href|src)="[^"]*(?:\.(?:pdf|md)(?:[?#"]|$)|#page=)/i.test(html)) {
-    throw Error('公开页面含有扫描件或源稿链接：' + file);
+  if (publish && /(?:href|src)="[^"]*\.md(?:[?#"]|$)/i.test(html)) {
+    throw Error('公开页面含有未发布的 Markdown 源稿链接：' + file);
   }
   fs.writeFileSync(file, html);
 }
@@ -105,7 +107,8 @@ for (const [i, doc] of documents.entries()) {
   const sectionLinks = siblings.length ? '<nav class="chapter-list"><h2>本章目录</h2>' + siblings.map(q => docLink(q)).join('') + '</nav>' : '';
   const links = '<nav class="turn"><span>' + (i ? '上一篇<br>' + docLink(documents[i - 1]) : '') + '</span><span>' + (i < documents.length - 1 ? '下一篇<br>' + docLink(documents[i + 1]) : '<a href="../index.html">返回目录</a>') + '</span></nav>';
   const collection = doc.collection ? '<a href="../chapters/' + encodeURIComponent(doc.collection) + '">整章 Markdown</a>' : '';
-  const meta = publish ? '' : '<div class="source"><a href="../' + pdf + '#page=' + doc.pdf[0] + '">原书 ' + esc(doc.pages) + ' ↗</a><a href="../markdown/' + encodeURIComponent(doc.file) + '">本页 Markdown</a>' + collection + '</div>';
+  const markdown = publish ? '' : '<a href="../markdown/' + encodeURIComponent(doc.file) + '">本页 Markdown</a>' + collection;
+  const meta = '<div class="source"><a href="../' + pdf + '#page=' + doc.pdf[0] + '">原书 ' + esc(doc.pages) + ' ↗</a>' + markdown + '</div>';
   const article = '<main id="main" class="reader"><div class="crumb"><a href="../index.html">全卷</a><span>／</span>' + where + '</div><h1>' + md.renderInline(doc.title) + '</h1>' + meta + jump + '<article>' + body + '</article>' + sectionLinks + links + '</main>';
   writePage(path.join(output, doc.html), frame(doc.title, article, '../'));
 }
@@ -114,7 +117,7 @@ function group(label, docs, chapter) {
   if (!docs.length) return '';
   const title = chapter ? docLink(chapter, 'html/') : esc(label);
   const download = chapter && !publish ? '<a class="chapter-source" href="chapters/' + encodeURIComponent(chapter.collection) + '">整章 Markdown</a>' : '';
-  const rows = docs.map(d => '<li>' + docLink(d, 'html/') + (publish ? '' : '<span>' + esc(d.pages) + '</span>') + '</li>');
+  const rows = docs.map(d => '<li>' + docLink(d, 'html/') + '<span>' + esc(d.pages) + '</span></li>');
   return '<section class="group"><div><h2>' + title + '</h2>' + download + '</div><ul>' + rows.join('') + '</ul></section>';
 }
 const directory = group('卷首', documents.filter(d => ['front', 'preface', 'contents'].includes(d.kind))) + chapters.map(c => group(c.title, documents.filter(d => d.chapter === c.chapter && d !== c), c)).join('') + group('卷末', documents.filter(d => d.kind === 'backmatter'));
