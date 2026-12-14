@@ -1,0 +1,72 @@
+{
+  "p0291-011": {
+    "[[M1]]": "∫ tan <i>x</i> d<i>x</i>",
+    "[[M2]]": "−log |cos <i>x</i>|"
+  },
+  "p0296-010": {
+    "[[M1]]": "∫ tan <i>x</i> d<i>x</i>",
+    "[[M2]]": "−log |cos <i>x</i>|",
+    "[[M3]]": "<i>u</i> = sin <i>x</i>，d<i>u</i> = cos <i>x</i> d<i>x</i>"
+  },
+  "p0296-014": {
+    "[[M1]]": "∫ coth <i>x</i> d<i>x</i>",
+    "[[M2]]": "log |sinh <i>x</i>|"
+  },
+  "p0342-006": {
+    "[[M1]]": "1.",
+    "[[M2]]": "sinh <i>a</i> + sinh <i>b</i>",
+    "[[M3]]": "2 sinh((<i>a</i> + <i>b</i>)/2) cosh((<i>a</i> − <i>b</i>)/2)",
+    "[[M4]]": "sinh <i>a</i> − sinh <i>b</i>、cosh <i>a</i> + cosh <i>b</i>、cosh <i>a</i> − cosh <i>b</i>"
+  },
+  "p0347-006": {
+    "[[M10]]": "<img class=\"inline-scan\" src=\"../../scans/zh-reviewed/e347-integral-eight-b.png\" alt=\"∫₀^∞ [(f(αx) − f(βx))/x] dx\" style=\"width:8.817em;height:auto;vertical-align:middle\">",
+    "[[M11]]": "α",
+    "[[M12]]": "β",
+    "[[M13]]": "<i>L</i> log(β/α)",
+    "[[M1]]": "＊6.",
+    "[[M2]]": "[![x 趋于无穷时，e^(−x²) 乘以从 0 到 x 对 e^(t²) 的积分，其极限为 0](../../scans/zh-reviewed/e347-limit-six.png)](../../scans/zh-reviewed/e347-limit-six.png)",
+    "[[M3]]": "|α| ≠ |β|",
+    "[[M4]]": "＊8.",
+    "[[M5]]": "<img class=\"inline-scan\" src=\"../../scans/zh-reviewed/e347-integral-eight-a.png\" alt=\"∫ₐ^∞ [f(x)/x] dx\" style=\"width:4.585em;height:auto;vertical-align:middle\">",
+    "[[M6]]": "<i>a</i>",
+    "[[M7]]": "<i>f</i>(<i>x</i>)",
+    "[[M8]]": "<i>L</i>",
+    "[[M9]]": "<i>x</i> → 0"
+  },
+  "p0567-015": {
+    "[[M1]]": "<i>M</i>",
+    "[[M2]]": "|<i>c</i><sub>ν</sub>ξ<sup>ν−1</sup>| &lt; <i>M</i>/|ξ| = <i>N</i>",
+    "[[M3]]": "<i>q</i>",
+    "[[M4]]": "0 &lt; <i>q</i> &lt; 1",
+    "[[M5]]": "<i>x</i>",
+    "[[M6]]": "|<i>x</i>| ≤ <i>q</i>|ξ|"
+  },
+  "p0586-007": {
+    "[[M1]]": "因此",
+    "[[M2]]": "[![|log(1 + α_ν)| = |α_ν/(1 + θα_ν)| ≤ |α_ν|/(1 − |α_ν|) ≤ 2|α_ν|](../../scans/zh-reviewed/e586-estimate.png)](../../scans/zh-reviewed/e586-estimate.png)"
+  },
+  "p0586-009": {
+    "[[M1]]": "<img class=\"inline-scan\" src=\"../../scans/zh-reviewed/e586-sum-logs.png\" alt=\"从 ν = 1 到 ∞ 对 log(1 + α_ν) 求和\" style=\"width:6.646em;height:auto;vertical-align:middle\">"
+  },
+  "p0607-013": {
+    "[[M1]]": "<i>n</i> ≠ 0",
+    "[[M2]]": "∫ <i>e</i><sup><i>inx</i></sup> d<i>x</i>",
+    "[[M3]]": "∫ cos <i>nx</i> d<i>x</i> + <i>i</i> ∫ sin <i>nx</i> d<i>x</i>",
+    "[[M4]]": "(1/<i>n</i>) sin <i>nx</i> − (<i>i</i>/<i>n</i>) cos <i>nx</i> = (1/(<i>in</i>)) <i>e</i><sup><i>inx</i></sup>"
+  },
+  "p0635-010": {
+    "[[M1]]": "这里的",
+    "[[M2]]": "证明更简单",
+    "[[M3]]": "原来",
+    "[[M4]]": "使用的振荡核",
+    "[[M5]]": "<img class=\"inline-scan\" src=\"../../scans/zh-reviewed/e635-dirichlet.png\" alt=\"sin((n + ½)x) / (2 sin(x/2))\" style=\"width:5.366em;height:auto;vertical-align:middle\">",
+    "[[M6]]": "正的“费耶尔核”",
+    "[[M7]]": "<img class=\"inline-scan\" src=\"../../scans/zh-reviewed/e635-fejer.png\" alt=\"sₙ(t) = [sin((n+1)t/2) / (2 sin(t/2))]² · 2/(n+1)\" style=\"width:13.854em;height:auto;vertical-align:middle\">"
+  },
+  "p0635-012": {
+    "[[M1]]": "σ<sub><i>n</i></sub>(α)",
+    "[[M2]]": "½ + cos α",
+    "[[M3]]": "cos <i>n</i>α",
+    "[[M4]]": "[第 586 页](../chapter-08.html#page-611)"
+  }
+}

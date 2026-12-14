@@ -1,0 +1,859 @@
+{
+  "title": "Introduction to Calculus and Analysis",
+  "volume": "I",
+  "authors": [
+    "Richard Courant",
+    "Fritz John"
+  ],
+  "page_count": 685,
+  "parts": [
+    {
+      "id": "front-matter",
+      "kind": "front",
+      "title": "Front Matter",
+      "start_pdf": 1,
+      "sections": [
+        {
+          "number": "",
+          "title": "Cover",
+          "print_page": "C1",
+          "pdf_page": 1
+        },
+        {
+          "number": "",
+          "title": "Title and Publication Pages",
+          "print_page": "N1",
+          "pdf_page": 2
+        },
+        {
+          "number": "",
+          "title": "Preface",
+          "print_page": "v",
+          "pdf_page": 8
+        },
+        {
+          "number": "",
+          "title": "Contents",
+          "print_page": "ix",
+          "pdf_page": 11
+        }
+      ],
+      "end_pdf": 25,
+      "start_label": "C1",
+      "end_label": "xxiii"
+    },
+    {
+      "id": "chapter-01",
+      "kind": "chapter",
+      "number": 1,
+      "title": "Introduction",
+      "start_pdf": 26,
+      "sections": [
+        {
+          "number": "1.1",
+          "title": "The Continuum of Numbers",
+          "print_page": 1,
+          "pdf_page": 26
+        },
+        {
+          "number": "1.2",
+          "title": "The Concept of Function",
+          "print_page": 17,
+          "pdf_page": 42
+        },
+        {
+          "number": "1.3",
+          "title": "The Elementary Functions",
+          "print_page": 47,
+          "pdf_page": 72
+        },
+        {
+          "number": "1.4",
+          "title": "Sequences",
+          "print_page": 55,
+          "pdf_page": 80
+        },
+        {
+          "number": "1.5",
+          "title": "Mathematical Induction",
+          "print_page": 57,
+          "pdf_page": 82
+        },
+        {
+          "number": "1.6",
+          "title": "The Limit of a Sequence",
+          "print_page": 60,
+          "pdf_page": 85
+        },
+        {
+          "number": "1.7",
+          "title": "Further Discussion of the Concept of Limit",
+          "print_page": 70,
+          "pdf_page": 95
+        },
+        {
+          "number": "1.8",
+          "title": "The Concept of Limit for Functions of a Continuous Variable",
+          "print_page": 82,
+          "pdf_page": 107
+        },
+        {
+          "number": "",
+          "title": "Supplements",
+          "print_page": 87,
+          "pdf_page": 112
+        },
+        {
+          "number": "S.1",
+          "title": "Limits and the Number Concept",
+          "print_page": 89,
+          "pdf_page": 114
+        },
+        {
+          "number": "S.2",
+          "title": "Theorems on Continuous Functions",
+          "print_page": 99,
+          "pdf_page": 124
+        },
+        {
+          "number": "S.3",
+          "title": "Polar Coordinates",
+          "print_page": 101,
+          "pdf_page": 126
+        },
+        {
+          "number": "S.4",
+          "title": "Remarks on Complex Numbers",
+          "print_page": 103,
+          "pdf_page": 128
+        },
+        {
+          "number": "",
+          "title": "Problems",
+          "print_page": 106,
+          "pdf_page": 131
+        }
+      ],
+      "end_pdf": 143,
+      "start_label": "1",
+      "end_label": "118"
+    },
+    {
+      "id": "chapter-02",
+      "kind": "chapter",
+      "number": 2,
+      "title": "The Fundamental Ideas of the Integral and Differential Calculus",
+      "start_pdf": 144,
+      "sections": [
+        {
+          "number": "2.1",
+          "title": "The Integral",
+          "print_page": 120,
+          "pdf_page": 145
+        },
+        {
+          "number": "2.2",
+          "title": "Elementary Examples of Integration",
+          "print_page": 128,
+          "pdf_page": 153
+        },
+        {
+          "number": "2.3",
+          "title": "Fundamental Rules of Integration",
+          "print_page": 136,
+          "pdf_page": 161
+        },
+        {
+          "number": "2.4",
+          "title": "The Integral as a Function of the Upper Limit (Indefinite Integral)",
+          "print_page": 143,
+          "pdf_page": 168
+        },
+        {
+          "number": "2.5",
+          "title": "Logarithm Defined by an Integral",
+          "print_page": 145,
+          "pdf_page": 170
+        },
+        {
+          "number": "2.6",
+          "title": "Exponential Function and Powers",
+          "print_page": 149,
+          "pdf_page": 174
+        },
+        {
+          "number": "2.7",
+          "title": "The Integral of an Arbitrary Power of x",
+          "print_page": 154,
+          "pdf_page": 179
+        },
+        {
+          "number": "2.8",
+          "title": "The Derivative",
+          "print_page": 155,
+          "pdf_page": 180
+        },
+        {
+          "number": "2.9",
+          "title": "The Integral, the Primitive Function, and the Fundamental Theorems of the Calculus",
+          "print_page": 184,
+          "pdf_page": 209
+        },
+        {
+          "number": "Supplement",
+          "title": "The Existence of the Definite Integral of a Continuous Function",
+          "print_page": 192,
+          "pdf_page": 217
+        },
+        {
+          "number": "",
+          "title": "Problems",
+          "print_page": 196,
+          "pdf_page": 221
+        }
+      ],
+      "end_pdf": 225,
+      "start_label": "119",
+      "end_label": "200"
+    },
+    {
+      "id": "chapter-03",
+      "kind": "chapter",
+      "number": 3,
+      "title": "The Techniques of Calculus",
+      "start_pdf": 226,
+      "sections": [
+        {
+          "number": "Part A",
+          "title": "Differentiation and Integration of the Elementary Functions",
+          "print_page": 201,
+          "pdf_page": 226
+        },
+        {
+          "number": "3.1",
+          "title": "The Simplest Rules for Differentiation and Their Applications",
+          "print_page": 201,
+          "pdf_page": 226
+        },
+        {
+          "number": "3.2",
+          "title": "The Derivative of the Inverse Function",
+          "print_page": 206,
+          "pdf_page": 231
+        },
+        {
+          "number": "3.3",
+          "title": "Differentiation of Composite Functions",
+          "print_page": 217,
+          "pdf_page": 242
+        },
+        {
+          "number": "3.4",
+          "title": "Some Applications of the Exponential Function",
+          "print_page": 223,
+          "pdf_page": 248
+        },
+        {
+          "number": "3.5",
+          "title": "The Hyperbolic Functions",
+          "print_page": 228,
+          "pdf_page": 253
+        },
+        {
+          "number": "3.6",
+          "title": "Maxima and Minima",
+          "print_page": 236,
+          "pdf_page": 261
+        },
+        {
+          "number": "3.7",
+          "title": "The Order of Magnitude of Functions",
+          "print_page": 248,
+          "pdf_page": 273
+        },
+        {
+          "number": "",
+          "title": "Appendix",
+          "print_page": 255,
+          "pdf_page": 280
+        },
+        {
+          "number": "A.1",
+          "title": "Some Special Functions",
+          "print_page": 255,
+          "pdf_page": 280
+        },
+        {
+          "number": "A.2",
+          "title": "Remarks on the Differentiability of Functions",
+          "print_page": 259,
+          "pdf_page": 284
+        },
+        {
+          "number": "Part B",
+          "title": "Techniques of Integration",
+          "print_page": 261,
+          "pdf_page": 286
+        },
+        {
+          "number": "3.8",
+          "title": "Table of Elementary Integrals",
+          "print_page": 263,
+          "pdf_page": 288
+        },
+        {
+          "number": "3.9",
+          "title": "The Method of Substitution",
+          "print_page": 264,
+          "pdf_page": 289
+        },
+        {
+          "number": "3.10",
+          "title": "Further Examples of the Substitution Method",
+          "print_page": 271,
+          "pdf_page": 296
+        },
+        {
+          "number": "3.11",
+          "title": "Integration by Parts",
+          "print_page": 274,
+          "pdf_page": 299
+        },
+        {
+          "number": "3.12",
+          "title": "Integration of Rational Functions",
+          "print_page": 282,
+          "pdf_page": 307
+        },
+        {
+          "number": "3.13",
+          "title": "Integration of Some Other Classes of Functions",
+          "print_page": 290,
+          "pdf_page": 315
+        },
+        {
+          "number": "Part C",
+          "title": "Further Steps in the Theory of Integral Calculus",
+          "print_page": 298,
+          "pdf_page": 323
+        },
+        {
+          "number": "3.14",
+          "title": "Integrals of Elementary Functions",
+          "print_page": 298,
+          "pdf_page": 323
+        },
+        {
+          "number": "3.15",
+          "title": "Extension of the Concept of Integral",
+          "print_page": 301,
+          "pdf_page": 326
+        },
+        {
+          "number": "3.16",
+          "title": "The Differential Equations of the Trigonometric Functions",
+          "print_page": 312,
+          "pdf_page": 337
+        },
+        {
+          "number": "",
+          "title": "Problems",
+          "print_page": 314,
+          "pdf_page": 339
+        }
+      ],
+      "end_pdf": 348,
+      "start_label": "201",
+      "end_label": "323"
+    },
+    {
+      "id": "chapter-04",
+      "kind": "chapter",
+      "number": 4,
+      "title": "Applications in Physics and Geometry",
+      "start_pdf": 349,
+      "sections": [
+        {
+          "number": "4.1",
+          "title": "Theory of Plane Curves",
+          "print_page": 324,
+          "pdf_page": 349
+        },
+        {
+          "number": "4.2",
+          "title": "Examples",
+          "print_page": 376,
+          "pdf_page": 401
+        },
+        {
+          "number": "4.3",
+          "title": "Vectors in Two Dimensions",
+          "print_page": 379,
+          "pdf_page": 404
+        },
+        {
+          "number": "4.4",
+          "title": "Motion of a Particle under Given Forces",
+          "print_page": 397,
+          "pdf_page": 422
+        },
+        {
+          "number": "4.5",
+          "title": "Free Fall of a Body Resisted by Air",
+          "print_page": 402,
+          "pdf_page": 427
+        },
+        {
+          "number": "4.6",
+          "title": "The Simplest Type of Elastic Vibration",
+          "print_page": 404,
+          "pdf_page": 429,
+          "body_title": "The Simplest Type of Elastic Vibration-Motion of a Spring"
+        },
+        {
+          "number": "4.7",
+          "title": "Motion on a Given Curve",
+          "print_page": 405,
+          "pdf_page": 430
+        },
+        {
+          "number": "4.8",
+          "title": "Motion in a Gravitational Field",
+          "print_page": 413,
+          "pdf_page": 438
+        },
+        {
+          "number": "4.9",
+          "title": "Work and Energy",
+          "print_page": 418,
+          "pdf_page": 443
+        },
+        {
+          "number": "",
+          "title": "Appendix",
+          "print_page": 424,
+          "pdf_page": 449
+        },
+        {
+          "number": "A.1",
+          "title": "Properties of the Evolute",
+          "print_page": 424,
+          "pdf_page": 449
+        },
+        {
+          "number": "A.2",
+          "title": "Areas Bounded by Closed Curves. Indices",
+          "print_page": 430,
+          "pdf_page": 455
+        },
+        {
+          "number": "",
+          "title": "Problems",
+          "print_page": 435,
+          "pdf_page": 460
+        }
+      ],
+      "end_pdf": 464,
+      "start_label": "324",
+      "end_label": "439"
+    },
+    {
+      "id": "chapter-05",
+      "kind": "chapter",
+      "number": 5,
+      "title": "Taylor’s Expansion",
+      "start_pdf": 465,
+      "sections": [
+        {
+          "number": "5.1",
+          "title": "Introduction: Power Series",
+          "print_page": 440,
+          "pdf_page": 465
+        },
+        {
+          "number": "5.2",
+          "title": "Expansion of the Logarithm and the Inverse Tangent",
+          "print_page": 442,
+          "pdf_page": 467
+        },
+        {
+          "number": "5.3",
+          "title": "Taylor’s Theorem",
+          "print_page": 445,
+          "pdf_page": 470
+        },
+        {
+          "number": "5.4",
+          "title": "Expression and Estimates for the Remainder",
+          "print_page": 447,
+          "pdf_page": 472
+        },
+        {
+          "number": "5.5",
+          "title": "Expansions of the Elementary Functions",
+          "print_page": 453,
+          "pdf_page": 478
+        },
+        {
+          "number": "5.6",
+          "title": "Geometrical Applications",
+          "print_page": 457,
+          "pdf_page": 482
+        },
+        {
+          "number": "",
+          "title": "Appendix I",
+          "print_page": 462,
+          "pdf_page": 487
+        },
+        {
+          "number": "A.I.1",
+          "title": "Example of a Function Which Cannot Be Expanded in a Taylor Series",
+          "print_page": 462,
+          "pdf_page": 487
+        },
+        {
+          "number": "A.I.2",
+          "title": "Zeros and Infinities of Functions",
+          "print_page": 463,
+          "pdf_page": 488
+        },
+        {
+          "number": "A.I.3",
+          "title": "Indeterminate Expressions",
+          "print_page": 464,
+          "pdf_page": 489
+        },
+        {
+          "number": "A.I.4",
+          "title": "The Convergence of the Taylor Series of a Function with Nonnegative Derivatives of All Orders",
+          "print_page": 467,
+          "pdf_page": 492
+        },
+        {
+          "number": "Appendix II",
+          "title": "Interpolation",
+          "print_page": 470,
+          "pdf_page": 495
+        },
+        {
+          "number": "A.II.1",
+          "title": "The Problem of Interpolation. Uniqueness",
+          "print_page": 470,
+          "pdf_page": 495
+        },
+        {
+          "number": "A.II.2",
+          "title": "Construction of the Solution. Newton’s Interpolation Formula",
+          "print_page": 471,
+          "pdf_page": 496
+        },
+        {
+          "number": "A.II.3",
+          "title": "The Estimate of the Remainder",
+          "print_page": 474,
+          "pdf_page": 499
+        },
+        {
+          "number": "A.II.4",
+          "title": "The Lagrange Interpolation Formula",
+          "print_page": 476,
+          "pdf_page": 501
+        },
+        {
+          "number": "",
+          "title": "Problems",
+          "print_page": 477,
+          "pdf_page": 502
+        }
+      ],
+      "end_pdf": 505,
+      "start_label": "440",
+      "end_label": "480"
+    },
+    {
+      "id": "chapter-06",
+      "kind": "chapter",
+      "number": 6,
+      "title": "Numerical Methods",
+      "start_pdf": 506,
+      "sections": [
+        {
+          "number": "6.1",
+          "title": "Computation of Integrals",
+          "print_page": 482,
+          "pdf_page": 507
+        },
+        {
+          "number": "6.2",
+          "title": "Other Examples of Numerical Methods",
+          "print_page": 490,
+          "pdf_page": 515
+        },
+        {
+          "number": "6.3",
+          "title": "Numerical Solution of Equations",
+          "print_page": 494,
+          "pdf_page": 519
+        },
+        {
+          "number": "",
+          "title": "Appendix",
+          "print_page": 504,
+          "pdf_page": 529
+        },
+        {
+          "number": "A.1",
+          "title": "Stirling’s Formula",
+          "print_page": 504,
+          "pdf_page": 529
+        },
+        {
+          "number": "",
+          "title": "Problems",
+          "print_page": 507,
+          "pdf_page": 532
+        }
+      ],
+      "end_pdf": 534,
+      "start_label": "481",
+      "end_label": "509"
+    },
+    {
+      "id": "chapter-07",
+      "kind": "chapter",
+      "number": 7,
+      "title": "Infinite Sums and Products",
+      "start_pdf": 535,
+      "sections": [
+        {
+          "number": "7.1",
+          "title": "The Concepts of Convergence and Divergence",
+          "print_page": 511,
+          "pdf_page": 536
+        },
+        {
+          "number": "7.2",
+          "title": "Tests for Absolute Convergence and Divergence",
+          "print_page": 520,
+          "pdf_page": 545
+        },
+        {
+          "number": "7.3",
+          "title": "Sequences of Functions",
+          "print_page": 526,
+          "pdf_page": 551
+        },
+        {
+          "number": "7.4",
+          "title": "Uniform and Nonuniform Convergence",
+          "print_page": 529,
+          "pdf_page": 554
+        },
+        {
+          "number": "7.5",
+          "title": "Power Series",
+          "print_page": 540,
+          "pdf_page": 565
+        },
+        {
+          "number": "7.6",
+          "title": "Expansion of Given Functions in Power Series. Method of Undetermined Coefficients. Examples",
+          "print_page": 546,
+          "pdf_page": 571
+        },
+        {
+          "number": "7.7",
+          "title": "Power Series with Complex Terms",
+          "print_page": 551,
+          "pdf_page": 576
+        },
+        {
+          "number": "",
+          "title": "Appendix",
+          "print_page": 555,
+          "pdf_page": 580
+        },
+        {
+          "number": "A.1",
+          "title": "Multiplication and Division of Series",
+          "print_page": 555,
+          "pdf_page": 580
+        },
+        {
+          "number": "A.2",
+          "title": "Infinite Series and Improper Integrals",
+          "print_page": 557,
+          "pdf_page": 582
+        },
+        {
+          "number": "A.3",
+          "title": "Infinite Products",
+          "print_page": 559,
+          "pdf_page": 584
+        },
+        {
+          "number": "A.4",
+          "title": "Series Involving Bernoulli Numbers",
+          "print_page": 562,
+          "pdf_page": 587
+        },
+        {
+          "number": "",
+          "title": "Problems",
+          "print_page": 564,
+          "pdf_page": 589
+        }
+      ],
+      "end_pdf": 595,
+      "start_label": "510",
+      "end_label": "570"
+    },
+    {
+      "id": "chapter-08",
+      "kind": "chapter",
+      "number": 8,
+      "title": "Trigonometric Series",
+      "start_pdf": 596,
+      "sections": [
+        {
+          "number": "8.1",
+          "title": "Periodic Functions",
+          "print_page": 572,
+          "pdf_page": 597
+        },
+        {
+          "number": "8.2",
+          "title": "Superposition of Harmonic Vibrations",
+          "print_page": 576,
+          "pdf_page": 601
+        },
+        {
+          "number": "8.3",
+          "title": "Complex Notation",
+          "print_page": 582,
+          "pdf_page": 607
+        },
+        {
+          "number": "8.4",
+          "title": "Fourier Series",
+          "print_page": 587,
+          "pdf_page": 612
+        },
+        {
+          "number": "8.5",
+          "title": "Examples of Fourier Series",
+          "print_page": 598,
+          "pdf_page": 623
+        },
+        {
+          "number": "8.6",
+          "title": "Further Discussion of Convergence",
+          "print_page": 604,
+          "pdf_page": 629
+        },
+        {
+          "number": "8.7",
+          "title": "Approximation by Trigonometric and Rational Polynomials",
+          "print_page": 608,
+          "pdf_page": 633
+        },
+        {
+          "number": "",
+          "title": "Appendix I",
+          "print_page": 614,
+          "pdf_page": 639
+        },
+        {
+          "number": "A.I.1",
+          "title": "Stretching of the Period Interval. Fourier’s Integral Theorem",
+          "print_page": 614,
+          "pdf_page": 639
+        },
+        {
+          "number": "A.I.2",
+          "title": "Gibb’s Phenomenon at Points of Discontinuity",
+          "print_page": 616,
+          "pdf_page": 641
+        },
+        {
+          "number": "A.I.3",
+          "title": "Integration of Fourier Series",
+          "print_page": 618,
+          "pdf_page": 643
+        },
+        {
+          "number": "",
+          "title": "Appendix II",
+          "print_page": 619,
+          "pdf_page": 644
+        },
+        {
+          "number": "A.II.1",
+          "title": "Bernoulli Polynomials and Their Applications",
+          "print_page": 619,
+          "pdf_page": 644
+        },
+        {
+          "number": "",
+          "title": "Problems",
+          "print_page": 631,
+          "pdf_page": 656
+        }
+      ],
+      "end_pdf": 657,
+      "start_label": "571",
+      "end_label": "632"
+    },
+    {
+      "id": "chapter-09",
+      "kind": "chapter",
+      "number": 9,
+      "title": "Differential Equations for the Simplest Types of Vibration",
+      "start_pdf": 658,
+      "sections": [
+        {
+          "number": "9.1",
+          "title": "Vibration Problems of Mechanics and Physics",
+          "print_page": 634,
+          "pdf_page": 659
+        },
+        {
+          "number": "9.2",
+          "title": "Solution of the Homogeneous Equation. Free Oscillations",
+          "print_page": 636,
+          "pdf_page": 661
+        },
+        {
+          "number": "9.3",
+          "title": "The Nonhomogeneous Equation. Forced Oscillations",
+          "print_page": 640,
+          "pdf_page": 665
+        }
+      ],
+      "end_pdf": 674,
+      "start_label": "633",
+      "end_label": "649"
+    },
+    {
+      "id": "biographical-dates",
+      "kind": "back",
+      "title": "List of Biographical Dates",
+      "start_pdf": 675,
+      "sections": [],
+      "end_pdf": 676,
+      "start_label": "650",
+      "end_label": "651"
+    },
+    {
+      "id": "index-of-terms",
+      "kind": "back",
+      "title": "Index",
+      "start_pdf": 677,
+      "sections": [],
+      "end_pdf": 685,
+      "start_label": "653",
+      "end_label": "661"
+    }
+  ]
+}
