@@ -104,7 +104,7 @@ def enhance_image(match, destination):
 def band_figure(match):
     image_link = match[1]
     width = int(re.search(r'\bwidth="(\d+)"', image_link)[1])
-    if width < 2150 and re.search(r'(?:/|href=")scans/(p\d+/b\d+|(?:openings|zh-reviewed)/[^"]+)\.png"', image_link):
+    if width < 2150 and re.search(r'(?:/|href=")scans/(p\d+/b\d+|(?:openings|zh-reviewed|zh-display)/[^"]+)\.png"', image_link):
         # These are source-resolution crops of centered material, at 600 dpi.
         return f'<figure class="scan-band compact-plate" style="width:{width/83.33:.3f}em">{image_link}</figure>'
     return f'<figure class="scan-band">{image_link}</figure>'

@@ -28,8 +28,6 @@
 
 《微积分和数学分析引论》第一卷
 
-[![原书出版页](../../scans/p0002.png)](../../scans/p0002.png)
-
 <a id="page-3"></a>
 
 ## 出版者
@@ -37,8 +35,6 @@
 [原始扫描页](../../scans/p0003.png)
 
 施普林格出版社柏林·海德堡有限责任公司
-
-[![原书出版页](../../scans/p0003.png)](../../scans/p0003.png)
 
 <a id="page-4"></a>
 
@@ -53,8 +49,6 @@
 1989 年版重印本
 
 施普林格出版社
-
-[![原书出版页](../../scans/p0004.png)](../../scans/p0004.png)
 
 <a id="page-5"></a>
 
@@ -82,8 +76,6 @@ ISSN 1431-0821。
 
 SPIN 11309222。41/3111 — 5 4 3 2。采用无酸纸印刷。
 
-[![原书出版页](../../scans/p0005.png)](../../scans/p0005.png)
-
 <a id="page-6"></a>
 
 ## 第 iii 页
@@ -97,8 +89,6 @@ SPIN 11309222。41/3111 — 5 4 3 2。采用无酸纸印刷。
 附插图 204 幅
 
 施普林格科学与商业媒体有限责任公司
-
-[![原书出版页](../../scans/p0006.png)](../../scans/p0006.png)
 
 <a id="page-7"></a>
 
@@ -126,8 +116,6 @@ SPIN 11309222。41/3111 — 5 4 3 2。采用无酸纸印刷。
 9 8 7 6 5 4 3 2 1
 
 ISBN 978-3-540-65058-4；电子版 ISBN 978-3-642-58604-0。DOI 10.1007/978-3-642-58604-0。
-
-[![原书出版页](../../scans/p0007.png)](../../scans/p0007.png)
 
 <a id="page-8"></a>
 
@@ -228,8 +216,6 @@ ISBN 978-3-540-65058-4；电子版 ISBN 978-3-642-58604-0。DOI 10.1007/978-3-64
 
 **[1.5 数学归纳法](chapter-01.md#chapter-01-s5)**　57
 
-[![原书目录](../../scans/p0011/contents.png)](../../scans/p0011/contents.png)
-
 <a id="page-12"></a>
 
 ## 第 x 页
@@ -279,8 +265,6 @@ ISBN 978-3-540-65058-4；电子版 ISBN 978-3-642-58604-0。DOI 10.1007/978-3-64
 **[S.4 关于复数的说明](chapter-01.md#chapter-01-s13)**　103
 
 **[习题](chapter-01.md#chapter-01-s14)**　106
-
-[![原书目录](../../scans/p0012/contents.png)](../../scans/p0012/contents.png)
 
 <a id="page-13"></a>
 
@@ -333,8 +317,6 @@ ISBN 978-3-540-65058-4；电子版 ISBN 978-3-642-58604-0。DOI 10.1007/978-3-64
 - a. [导数与切线](chapter-02.md#page-181)　156
 - b. [作为速度的导数](chapter-02.md#page-187)　162
 
-[![原书目录](../../scans/p0013/contents.png)](../../scans/p0013/contents.png)
-
 <a id="page-14"></a>
 
 ## 第 xii 页
@@ -377,8 +359,6 @@ ISBN 978-3-540-65058-4；电子版 ISBN 978-3-642-58604-0。DOI 10.1007/978-3-64
 - a. [一般公式](chapter-03.md#page-231)　206
 - b. [n 次幂的反函数：n 次根](chapter-03.md#page-235)　210
 - c. [反三角函数的多值性](chapter-03.md#page-235)　210
-
-[![原书目录](../../scans/p0014/contents.png)](../../scans/p0014/contents.png)
 
 <a id="page-15"></a>
 
@@ -424,8 +404,6 @@ ISBN 978-3-540-65058-4；电子版 ISBN 978-3-642-58604-0。DOI 10.1007/978-3-64
 - d. [函数在任意一点邻域内的数量级](chapter-03.md#page-277)　252
 - e. [趋于零的函数的数量级（无穷小的阶）](chapter-03.md#page-277)　252
 - f. [表示数量级的 O 和 o 记号](chapter-03.md#page-278)　253
-
-[![原书目录](../../scans/p0015/contents.png)](../../scans/p0015/contents.png)
 
 <a id="page-16"></a>
 
@@ -478,8 +456,6 @@ ISBN 978-3-540-65058-4；电子版 ISBN 978-3-642-58604-0。DOI 10.1007/978-3-64
 - b. [R(cos x, sin x) 的积分](chapter-03.md#page-318)　293
 - c. [R(cosh x, sinh x) 的积分](chapter-03.md#page-319)　294
 
-[![原书目录](../../scans/p0016/contents.png)](../../scans/p0016/contents.png)
-
 <a id="page-17"></a>
 
 ## 第 xv 页
@@ -525,8 +501,6 @@ ISBN 978-3-540-65058-4；电子版 ISBN 978-3-642-58604-0。DOI 10.1007/978-3-64
 - a. [参数表示](chapter-04.md#page-349)　324
 - b. [参数变换](chapter-04.md#page-351)　326
 - c. [沿曲线的运动；以时间为参数；摆线的例子](chapter-04.md#page-353)　328
-
-[![原书目录](../../scans/p0017/contents.png)](../../scans/p0017/contents.png)
 
 <a id="page-18"></a>
 
@@ -576,8 +550,6 @@ ISBN 978-3-540-65058-4；电子版 ISBN 978-3-642-58604-0。DOI 10.1007/978-3-64
 - c. [对运动的讨论](chapter-04.md#page-434)　409
 - d. [单摆](chapter-04.md#page-435)　410
 - e. [摆线摆](chapter-04.md#page-436)　411
-
-[![原书目录](../../scans/p0018/contents.png)](../../scans/p0018/contents.png)
 
 <a id="page-19"></a>
 
@@ -630,8 +602,6 @@ ISBN 978-3-540-65058-4；电子版 ISBN 978-3-642-58604-0。DOI 10.1007/978-3-64
 
 - a. [指数函数](chapter-05.md#page-478)　453
 
-[![原书目录](../../scans/p0019/contents.png)](../../scans/p0019/contents.png)
-
 <a id="page-20"></a>
 
 ## 第 xviii 页
@@ -677,8 +647,6 @@ ISBN 978-3-540-65058-4；电子版 ISBN 978-3-642-58604-0。DOI 10.1007/978-3-64
 
 - a. [矩形近似](chapter-06.md#page-507)　482
 - b. [精细近似与辛普森公式](chapter-06.md#page-508)　483
-
-[![原书目录](../../scans/p0020/contents.png)](../../scans/p0020/contents.png)
 
 <a id="page-21"></a>
 
@@ -732,8 +700,6 @@ ISBN 978-3-540-65058-4；电子版 ISBN 978-3-642-58604-0。DOI 10.1007/978-3-64
 - d. [一致收敛级数的积分](chapter-07.md#page-561)　536
 - e. [无穷级数的求导](chapter-07.md#page-563)　538
 
-[![原书目录](../../scans/p0021/contents.png)](../../scans/p0021/contents.png)
-
 <a id="page-22"></a>
 
 ## 第 xx 页
@@ -776,8 +742,6 @@ ISBN 978-3-540-65058-4；电子版 ISBN 978-3-642-58604-0。DOI 10.1007/978-3-64
 **[A.4 与伯努利数有关的级数](chapter-07.md#chapter-07-s12)**　562
 
 **[习题](chapter-07.md#chapter-07-s13)**　564
-
-[![原书目录](../../scans/p0022/contents.png)](../../scans/p0022/contents.png)
 
 <a id="page-23"></a>
 
@@ -829,8 +793,6 @@ ISBN 978-3-540-65058-4；电子版 ISBN 978-3-642-58604-0。DOI 10.1007/978-3-64
 - a. [结论](chapter-08.md#page-629)　604
 - b. [贝塞尔不等式](chapter-08.md#page-629)　604
 
-[![原书目录](../../scans/p0023/contents.png)](../../scans/p0023/contents.png)
-
 <a id="page-24"></a>
 
 ## 第 xxii 页
@@ -868,8 +830,6 @@ ISBN 978-3-540-65058-4；电子版 ISBN 978-3-642-58604-0。DOI 10.1007/978-3-64
 
 **[习题](chapter-08.md#chapter-08-s14)**　631
 
-[![原书目录](../../scans/p0024/contents.png)](../../scans/p0024/contents.png)
-
 <a id="page-25"></a>
 
 ## 第 xxiii 页
@@ -900,5 +860,3 @@ ISBN 978-3-540-65058-4；电子版 ISBN 978-3-642-58604-0。DOI 10.1007/978-3-64
 **[数学家生平表](biographical-dates.md)**　650
 
 **[索引](index-of-terms.md)**　653
-
-[![原书目录](../../scans/p0025/contents.png)](../../scans/p0025/contents.png)

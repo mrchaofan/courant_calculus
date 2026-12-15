@@ -23,6 +23,9 @@ from source_paths import ROOT, SOURCES, normalize_source_links
 from zh_regions import OPENINGS, WORK
 from zh_refine import prepare_refinements
 from zh_math_crop import safe_math_markup
+from zh_display_bands import apply_bands
+from zh_figure_prose import apply_figure_prose
+from zh_inline_prose import apply_inline_prose
 
 ZMD = SOURCES / "zh/markdown"
 ZASSETS = SOURCES / "zh/notation"
@@ -291,7 +294,7 @@ class TranslatorPage:
             if header:
                 zh=titles[int(header[2])-1]
                 self.push('literal',f"### {zh} {{#{header[1]}}}")
-                # A heading may contain an original star or formula.
+                # Keep this slot in translation plans so existing translation IDs stay stable.
                 b=BAND.fullmatch(block[4:header.start()].strip())
                 if b:
                     url=b[2]
@@ -346,6 +349,19 @@ def prepare(outdir):
     (outdir/'source.json').write_text(json.dumps(records,ensure_ascii=False))
     print(f"Prepared {len(records)} translation units on {len(plans)} pages.",flush=True)
     prepare_refinements(outdir)
+
+
+def render_section_headings(chapter, part_id, titles):
+    # The translated heading includes the printed star. Omit its duplicate scan
+    # only when the image is explicitly labelled with that same heading.
+    pattern = (
+        r'^### (?P<title>[^\n]+?) \{#(?P<anchor>' + re.escape(part_id) + r'-s(?P<number>\d+))\}'
+        r'(?:\n\n\[!\[(?P=title)\]\((?P<scan>[^)\n]+/p\d+/b\d+\.png)\)\]\((?P=scan)\))?'
+    )
+    def heading(match):
+        title = titles[int(match['number']) - 1]
+        return f"### {title} {{#{match['anchor']}}}"
+    return re.sub(pattern, heading, chapter, flags=re.MULTILINE)
 
 
 def assemble(outdir):
@@ -418,6 +434,11 @@ def assemble(outdir):
                     value=value.replace(token,markup)
                 sections.append(value)
         chapter = normalize_source_links('\n\n'.join(sections).strip() + '\n', 'zh')
+        if p['kind'] == 'chapter':
+            chapter = render_section_headings(chapter, p['id'], titles[p['id']]['sections'])
+            chapter = apply_figure_prose(chapter)
+            chapter = apply_inline_prose(chapter)
+            chapter = apply_bands(chapter)
         (ZMD/(p['id']+'.md')).write_text(chapter, encoding='utf-8')
     (ZMD / 'contents.md').write_text('\n\n'.join(contents) + '\n', encoding='utf-8')
 
