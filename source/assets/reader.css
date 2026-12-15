@@ -260,3 +260,27 @@ html:lang(zh) {
 }
 
 .book-text .equation-chain { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .25em; margin: .85em 0; }
+
+/* Native typeset mathematics in the reviewed English pages. */
+.display-equation { display: block; max-width: 100%; overflow-x: auto; padding-block: .25em; }
+.display-equation math { width: max-content; margin-inline: auto; }
+.numbered-equation { display: flex; align-items: center; gap: .5em; margin: 1em 0; }
+.numbered-equation math { margin-inline: auto; }
+.equation-pair, .equation-terms { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .65em 1em; margin: .85em 0; }
+.equation-terms { gap: .55em .25em; }
+
+.integral-table { width: 100%; border-collapse: collapse; font-variant-numeric: lining-nums tabular-nums; }
+.integral-table thead { border-block-end: 1px solid; }
+.integral-table tbody tr { border-block-end: 1px solid #ccc; }
+.integral-table :is(td,th) { text-align: start; padding: .48em .25em; vertical-align: middle; }
+.integral-table tbody th { width: 2em; font-size: .85em; }
+@media (max-width: 540px) {
+  .integral-table :is(thead,tbody) tr { display: grid; grid-template-columns: 2em minmax(0, 1fr); }
+  .integral-table thead td, .integral-table tbody th { grid-row: span 2; }
+  .integral-table :is(thead th,tbody td) { grid-column: 2; }
+  .integral-table tbody td:first-of-type { padding-bottom: 0; }
+  .integral-table tbody td:last-child { padding-top: .25em; padding-bottom: .65em; }
+  .integral-table tbody td::before { font: italic .85em var(--body); display: inline-block; margin-inline-end: .4em; }
+  .integral-table tbody td:first-of-type::before { content: "f(x) ="; }
+  .integral-table tbody td:last-child::before { content: "F(x) ="; }
+}

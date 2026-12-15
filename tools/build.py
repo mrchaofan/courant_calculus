@@ -14,7 +14,7 @@ import markdown
 from PIL import Image
 
 from layout import chapter_page, home_page
-from source_paths import ROOT, SOURCES, normalize_source_links, scan_file
+from source_paths import ROOT, SOURCES, normalize_source_links
 
 MD = SOURCES / "en" / "markdown"
 BOOK = json.loads((ROOT / "tools/book_contents.json").read_text())
@@ -39,10 +39,19 @@ def labels(part, lang="en"):
 
 def assemble():
     from extract import CACHE, file_stem, print_label
+    from en_reviewed import crop_reviewed, reviewed_pages, text_headings
+    from en_band_reflow import apply_bands
+    from en_inline_reflow import apply_inline, write_crops
+    from en_figure_reflow import apply_figures, rebuild_crops
+
     supplements = json.loads((ROOT / "tools/supplement_pages.json").read_text())
     openings = ROOT / "tools/opening_pages.json"
     if openings.exists():
         supplements.update(json.loads(openings.read_text()))
+    supplements.update(reviewed_pages())
+    crop_reviewed()
+    rebuild_crops()
+    write_crops()
     MD.mkdir(parents=True, exist_ok=True)
     for part in PARTS:
         title = part["title"]
@@ -62,25 +71,13 @@ def assemble():
             elif part["kind"] == "chapter":
                 output.append((CACHE / f"{n}.md").read_text())
             else:
-                # The original title leaves and contents include multicolumn
-                # entries and mathematical symbols, with their print layout.
-                if 11 <= n <= 25:
-                    from PIL import ImageOps
-                    source = scan_file("en", Path(image_url).name)
-                    target = scan_file("en", f"{name}/contents.png")
-                    target.parent.mkdir(parents=True, exist_ok=True)
-                    with Image.open(source) as original:
-                        box = ImageOps.invert(original.convert("L")).getbbox()
-                        border = 20
-                        a,b,c,d = box
-                        original.crop((max(0,a-border),max(0,b-border),
-                                       min(original.width,c+border),min(original.height,d+border))).save(target)
-                    region_url = f"../scans/{name}/contents.png"
-                else:
-                    region_url = image_url
-                alt = f"Original printed contents, page {label}" if n >= 11 else f"Original {leaf_title.lower()}"
-                output.append(f"[![{alt}]({region_url})]({region_url})")
+                output.append(f"[![Original {leaf_title.lower()}]({image_url})]({image_url})")
         chapter = normalize_source_links("\n\n".join(output).rstrip() + "\n", "en")
+        if part["kind"] == "chapter":
+            chapter = apply_figures(chapter)
+            chapter = apply_inline(chapter)
+            chapter = apply_bands(chapter)
+            chapter = text_headings(chapter)
         (MD / f'{part["id"]}.md').write_text(chapter, encoding="utf-8")
     rows = [f'# {BOOK["title"]}, Volume {BOOK["volume"]}', "Richard Courant and Fritz John", "## Contents"]
     for part in PARTS:
@@ -104,7 +101,7 @@ def enhance_image(match, destination):
 def band_figure(match):
     image_link = match[1]
     width = int(re.search(r'\bwidth="(\d+)"', image_link)[1])
-    if width < 2150 and re.search(r'(?:/|href=")scans/(p\d+/b\d+|(?:openings|zh-reviewed|zh-display)/[^"]+)\.png"', image_link):
+    if width < 2150 and re.search(r'(?:/|href=")scans/(p\d+/b\d+|(?:openings|zh-reviewed|zh-display|reviewed|reflow-bands|reflow-figures)/[^"]+)\.png"', image_link):
         # These are source-resolution crops of centered material, at 600 dpi.
         return f'<figure class="scan-band compact-plate" style="width:{width/83.33:.3f}em">{image_link}</figure>'
     return f'<figure class="scan-band">{image_link}</figure>'
@@ -119,6 +116,29 @@ def html_url(url):
     return url.removeprefix("../")
 
 
+MATH = re.compile(r"(?<!\\)(?P<delimiter>[$][$]?)(?=\S)(?P<tex>[^$\n]+?)(?<!\s)(?P=delimiter)")
+
+
+def render_markdown(source):
+    """Keep TeX editable in Markdown and ship native MathML without client scripts."""
+    equations = []
+
+    def reserve(match):
+        from latex2mathml.converter import convert
+        display = match["delimiter"] == "$$"
+        equation = convert(match["tex"], display="block" if display else "inline")
+        if display:
+            equation = f'<span class="display-equation">{equation}</span>'
+        equations.append(equation)
+        return f"COURANTMATH{len(equations) - 1}END"
+
+    source = MATH.sub(reserve, source)
+    markup = markdown.markdown(source, extensions=["attr_list", "sane_lists"], output_format="html5")
+    if equations:
+        markup = re.sub(r"COURANTMATH(\d+)END", lambda m: equations[int(m[1])], markup)
+    return markup
+
+
 def render_part(part, destination, lang):
     zh = lang == "zh-Hans"
     source = (destination / "markdown" / (part["id"] + ".md")).read_text(encoding="utf-8")
@@ -131,7 +151,7 @@ def render_part(part, destination, lang):
     for i, m in enumerate(markers):
         end = markers[i+1].start() if i+1 < len(markers) else len(source)
         page_md = source[m.end():end].strip()
-        markup = markdown.markdown(page_md, extensions=["attr_list","sane_lists"], output_format="html5")
+        markup = render_markdown(page_md)
         markup = HTML_REFERENCE.sub(lambda match: f'{match[1]}="{html_url(match[2])}"', markup)
         markup = IMAGE.sub(lambda match: enhance_image(match, destination), markup)
         markup = BAND.sub(band_figure, markup)

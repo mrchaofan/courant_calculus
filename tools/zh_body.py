@@ -338,8 +338,13 @@ def input_pages(part):
 
 def prepare(outdir):
     titles=json.loads((ROOT/'tools/zh_titles.json').read_text())
-    jobs=[(p['id'],titles[p['id']]['sections'],n,b) for p in BOOK['parts'] if p['kind']=='chapter'
-          for n,m,b in input_pages(p) if n not in OPENINGS]
+    # Translation IDs refer to the original extraction, before English editorial reflow.
+    jobs = [
+        (part['id'], titles[part['id']]['sections'], n,
+         normalize_source_links((WORK / 'replay' / f'{n}.md').read_text(), 'en').strip())
+        for part in BOOK['parts'] if part['kind'] == 'chapter'
+        for n in range(part['start_pdf'], part['end_pdf'] + 1) if n not in OPENINGS
+    ]
     plans={};records=[]
     with ProcessPoolExecutor(6) as pool:
         for n,(plan,rs) in pool.map(prepare_job,jobs):
