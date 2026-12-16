@@ -32,8 +32,32 @@ if (progress) {
   const languageLink = document.querySelector(".language-switch");
   const alternatePage = languageLink?.getAttribute("href");
   const contents = document.querySelector(".home #contents");
+  const html = document.documentElement;
+  const directionThreshold = 6;
   let mastheadHeight = 0;
+  let directionStart = window.scrollY;
   let frame = 0;
+
+  function showMasthead() {
+    html.classList.remove("masthead-hidden");
+    directionStart = window.scrollY;
+    scheduleUpdate();
+  }
+
+  function updateMasthead(scrollTop) {
+    const hidden = html.classList.contains("masthead-hidden");
+    if (scrollTop <= mastheadHeight || masthead.querySelector(":focus-visible")) {
+      html.classList.remove("masthead-hidden");
+      directionStart = scrollTop;
+      return;
+    }
+    // Measure reversals from the latest peak or trough so tiny scrolls accumulate.
+    directionStart = hidden ? Math.max(directionStart, scrollTop) : Math.min(directionStart, scrollTop);
+    if (Math.abs(scrollTop - directionStart) >= directionThreshold) {
+      html.classList.toggle("masthead-hidden", !hidden);
+      directionStart = scrollTop;
+    }
+  }
 
   function readingAnchor(readingLine, atEnd) {
     // Retain an explicit section or index jump while it is still in view.
@@ -61,16 +85,18 @@ if (progress) {
     const bounds = masthead.getBoundingClientRect();
     if (bounds.height !== mastheadHeight) {
       mastheadHeight = bounds.height;
-      document.documentElement.style.setProperty("--masthead-height", mastheadHeight + "px");
+      html.style.setProperty("--masthead-height", mastheadHeight + "px");
     }
     const root = document.scrollingElement;
     const distance = root.scrollHeight - root.clientHeight;
+    updateMasthead(Math.max(0, Math.min(root.scrollTop, distance)));
     const atEnd = root.scrollTop > 0 && root.scrollTop >= distance - 1;
     const fraction = distance > 0 && !atEnd ? Math.max(0, Math.min(1, root.scrollTop / distance)) : 1;
     progress.value = 100 * fraction;
     progress.hidden = false;
     if (alternatePage) {
-      const anchor = readingAnchor(bounds.bottom + 18, atEnd);
+      const visibleBottom = html.classList.contains("masthead-hidden") ? 2 : mastheadHeight + 2;
+      const anchor = readingAnchor(visibleBottom + 18, atEnd);
       const href = anchor ? alternatePage + "#" + anchor : alternatePage;
       if (languageLink.getAttribute("href") !== href) languageLink.setAttribute("href", href);
     }
@@ -81,8 +107,9 @@ if (progress) {
   }
   window.addEventListener("scroll", scheduleUpdate, { passive: true });
   window.addEventListener("resize", scheduleUpdate);
-  window.addEventListener("hashchange", scheduleUpdate);
-  window.addEventListener("pageshow", scheduleUpdate);
+  window.addEventListener("hashchange", showMasthead);
+  window.addEventListener("pageshow", showMasthead);
+  masthead.addEventListener("focusin", showMasthead);
   if ("ResizeObserver" in window) {
     const observer = new ResizeObserver(scheduleUpdate);
     observer.observe(masthead);

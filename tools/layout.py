@@ -66,6 +66,7 @@ def _document(title, entries, body, lang, is_home=False, alternate_href=None, as
 <progress id="reading-progress" max="100" value="0" aria-label="{t("Reading progress")}" hidden></progress>
 <a class="skip" href="#main">{t("Skip to content")}</a>
 <header class="masthead frame">
+  <a class="masthead-top" href="#top" aria-label="{t("Back to top")}" title="{t("Back to top")}"></a>
   <a class="wordmark" href="index.html"><span class="integral" aria-hidden="true">∫</span><span>{t("Classics in Mathematics")}</span></a>
   <nav aria-label="{t("Book navigation")}"><a href="{contents}">{t("Contents")}</a>{index_link}{language_link}</nav>
 </header>
