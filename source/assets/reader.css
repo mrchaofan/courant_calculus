@@ -51,6 +51,9 @@ button, select, summary { cursor: pointer; }
   transition: transform .16s ease-out;
 }
 .masthead-hidden .masthead { transform: translateY(calc(-100% - 2px)); }
+/* Focus can enter the header before the browser scrolls its link into view. */
+.masthead:has(:focus-visible) { transform: none; transition: none; }
+html:has(.masthead :focus-visible) { scroll-padding-top: 0; }
 .masthead-top { position: absolute; inset: -4px 0 -1px; }
 .masthead-top:focus-visible::after {
   content: attr(aria-label); position: absolute; top: 100%; left: 0;
